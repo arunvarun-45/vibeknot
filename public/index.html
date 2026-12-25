@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>VibeKnot — Talk to a stranger</title>
 <meta name="description" content="Anonymous one-on-one text chat. No sign-up, no profile, no names. 18+ only.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="home">
+<main id="home" class="screen home-screen">
   <header class="brand"><span class="logo" aria-hidden="true"></span><strong>VibeKnot</strong><span class="badge">18+</span></header>
   <h1>Talk to a<br><span class="accent">stranger.</span></h1>
   <p class="sub">Anonymous one-on-one text chat. No sign-up, no profile, no names — just tap start and you're paired with someone random.</p>
@@ -32,19 +32,43 @@
   <footer>Messages are relayed live and never stored. Phone numbers, emails and links are blocked. Skip or report anyone, anytime.</footer>
 </main>
 
-<main id="chat" hidden>
+<!-- Separate full-screen chat view: landing/filters are hidden while this is open. -->
+<section id="chat" class="screen chat-screen" hidden aria-label="Anonymous chat">
   <header class="chat-head">
-    <strong>VibeKnot</strong><span id="chat-status">Searching…</span>
-    <button id="report-btn" type="button">Report</button>
-    <button id="skip-btn" type="button">Skip →</button>
+    <button id="end-btn" class="icon-btn" type="button" aria-label="End chat and go back">←</button>
+    <div class="partner">
+      <span class="avatar" aria-hidden="true">?</span>
+      <div class="partner-text">
+        <strong>Stranger</strong>
+        <span id="chat-status" role="status">Searching…</span>
+      </div>
+    </div>
+    <button id="report-btn" class="head-btn" type="button" disabled>Report</button>
+    <button id="skip-btn" class="head-btn skip" type="button" disabled>Skip →</button>
   </header>
-  <div id="messages" aria-live="polite"></div>
+
+  <div id="searching" class="searching">
+    <div class="pulse-ring" aria-hidden="true"><span class="logo"></span></div>
+    <h2>Finding your stranger…</h2>
+    <p>Matching you with someone random and anonymous.</p>
+    <p class="counts"><span class="dot"></span><span id="chat-counts">connecting…</span></p>
+    <button id="cancel-search-btn" class="ghost-btn" type="button">Cancel search</button>
+  </div>
+
+  <div id="messages" aria-live="polite" hidden></div>
   <p id="typing" hidden>Stranger is typing…</p>
-  <form id="send-form">
-    <input id="input" maxlength="1000" autocomplete="off" placeholder="Say something…" aria-label="Message">
-    <button class="primary" type="submit">Send</button>
+
+  <div id="chat-actions" class="chat-actions" hidden>
+    <button id="find-new-btn" class="primary" type="button">Find someone new</button>
+    <button id="end-chat-btn" class="ghost-btn" type="button">End</button>
+  </div>
+
+  <form id="send-form" class="composer">
+    <input id="input" maxlength="1000" autocomplete="off" autocapitalize="sentences"
+           enterkeyhint="send" placeholder="Waiting for a stranger…" aria-label="Message" disabled>
+    <button id="send-btn" class="primary" type="submit" disabled>Send</button>
   </form>
-</main>
+</section>
 
 <dialog id="report-dialog">
   <form method="dialog">
