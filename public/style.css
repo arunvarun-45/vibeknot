@@ -27,6 +27,9 @@ fieldset{border:1px solid #342a5e;border-radius:12px}legend{color:#c9c2e8;paddin
 .primary:active{transform:scale(.99)}
 .primary:disabled{opacity:.45;cursor:default;transform:none}
 .error{color:#fda4af;min-height:1em;margin:0}
+.about{margin-top:36px;border-top:1px solid #2a2050;padding-top:8px;color:#c9c2e8;line-height:1.55}
+.about h2{color:#f2efff;font-size:20px;margin:20px 0 6px}
+.about p{margin:0}
 footer{margin-top:auto;padding-top:28px;color:#8f86b8;font-size:13px;line-height:1.5}
 
 /* ---------- Full-screen chat screen ---------- */
