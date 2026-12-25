@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VibeKnot — Talk to a stranger</title>
+<meta name="description" content="Anonymous one-on-one text chat. No sign-up, no profile, no names. 18+ only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header class="brand"><span class="logo" aria-hidden="true"></span><strong>VibeKnot</strong><span class="badge">18+</span></header>
+  <h1>Talk to a<br><span class="accent">stranger.</span></h1>
+  <p class="sub">Anonymous one-on-one text chat. No sign-up, no profile, no names — just tap start and you're paired with someone random.</p>
+  <p class="counts"><span class="dot"></span><span id="counts">connecting…</span></p>
+
+  <form id="join-form">
+    <label>I am
+      <select id="gender"><option value="prefer-not">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="nonbinary">Non-binary</option></select>
+    </label>
+    <label>Looking for
+      <select id="lookingFor"><option value="any">Anyone</option><option value="female">Female</option><option value="male">Male</option><option value="nonbinary">Non-binary</option></select>
+    </label>
+    <label>Age
+      <select id="age"><option>18-24</option><option>25-34</option><option>35-44</option><option>45+</option></select>
+    </label>
+    <fieldset><legend>Interests (optional)</legend><div id="interests"></div></fieldset>
+    <label class="adult"><input type="checkbox" id="adult"> I confirm I am 18 or older and agree to be respectful. No personal details, no harassment.</label>
+    <p id="form-error" class="error" role="alert"></p>
+    <button class="primary" type="submit">Start chatting</button>
+  </form>
+  <footer>Messages are relayed live and never stored. Phone numbers, emails and links are blocked. Skip or report anyone, anytime.</footer>
+</main>
+
+<main id="chat" hidden>
+  <header class="chat-head">
+    <strong>VibeKnot</strong><span id="chat-status">Searching…</span>
+    <button id="report-btn" type="button">Report</button>
+    <button id="skip-btn" type="button">Skip →</button>
+  </header>
+  <div id="messages" aria-live="polite"></div>
+  <p id="typing" hidden>Stranger is typing…</p>
+  <form id="send-form">
+    <input id="input" maxlength="1000" autocomplete="off" placeholder="Say something…" aria-label="Message">
+    <button class="primary" type="submit">Send</button>
+  </form>
+</main>
+
+<dialog id="report-dialog">
+  <form method="dialog">
+    <h2>Report this stranger?</h2>
+    <p>You'll be disconnected and never matched with them again.</p>
+    <div class="report-reasons">
+      <button value="harassment">Harassment</button>
+      <button value="sexual">Sexual content</button>
+      <button value="spam">Spam / scam</button>
+      <button value="underage">Seems under 18</button>
+      <button value="other">Other</button>
+    </div>
+    <button value="cancel" class="ghost">Cancel</button>
+  </form>
+</dialog>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
