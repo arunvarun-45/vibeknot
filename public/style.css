@@ -103,3 +103,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   .head-btn{padding:9px 9px;font-size:14px}
   .partner-text strong{font-size:15px}
 }
+
+/* ---------- SEO landing pages + FAQ ---------- */
+.seo-page{max-width:720px;margin:0 auto;padding:24px 20px calc(40px + env(safe-area-inset-bottom));line-height:1.6;color:#c9c2e8}
+.seo-page h1{font-size:clamp(36px,8vw,56px)}
+.seo-page h2{color:#f2efff;font-size:22px;margin:28px 0 8px}
+.seo-page p{margin:0 0 14px}
+.brand-link{display:flex;align-items:center;gap:10px;color:#f2efff;text-decoration:none}
+.cta-link{display:inline-block;text-decoration:none;margin:10px 0 6px}
+details{border:1px solid #342a5e;border-radius:12px;padding:12px 14px;margin:10px 0;background:#150f2e}
+summary{color:#f2efff;font-weight:600;cursor:pointer}
+details p{margin:10px 0 2px}
+.seo-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.seo-links a{color:#ddd6fe;border:1px solid #4c3a8a;border-radius:999px;padding:7px 13px;text-decoration:none;font-size:14px}
+.seo-links a:hover{background:#241b4a}
