@@ -3,8 +3,8 @@
 Standalone website (not a Muse artifact). Node + Express + Socket.IO.
 No sign-up, no profiles, **no message storage** — messages are relayed live in memory only.
 
-Features: 18+ confirmation, gender / looking-for / age-band / interest filters,
-random queue matching (shared-interest preferred), typing indicator, icebreakers,
+Features: 18+ confirmation, I am Male/Female + Connect with Anyone/Male-only/Female-only (all free) + optional age band,
+random queue matching within your requested choice, typing indicator, icebreakers,
 Skip (never rematches the same person), Report (3 reports = disconnect),
 phone/email/link blocking, online + waiting counts, per-user rate limiting.
 

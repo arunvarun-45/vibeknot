@@ -26,7 +26,7 @@ const io = new Server(server, {
 // ---- In-memory state only. No messages are stored, logged, or written to disk. ----
 const queue = [];                 // sockets waiting for a match
 const partners = new Map();       // socketId -> partner socketId
-const profiles = new Map();       // socketId -> {gender, lookingFor, age, interests:Set}
+const profiles = new Map();       // socketId -> {gender, connectWith, age}
 const blockedPairs = new Map();   // socketId -> Set of socketIds never to rematch (skip/report)
 const reportCounts = new Map();   // socketId -> count (in-memory; resets on restart)
 const ICEBREAKERS = [
@@ -40,9 +40,9 @@ const ICEBREAKERS = [
   'Describe your day in three words.',
 ];
 
-const GENDERS = ['female', 'male', 'nonbinary', 'prefer-not'];
-const LOOKING = ['any', 'female', 'male', 'nonbinary'];
-const AGES = ['18-24', '25-34', '35-44', '45+'];
+const GENDERS = ['female', 'male'];
+const CONNECT_WITH = ['any', 'female', 'male']; // Anyone / Female only / Male only — all free
+const AGES = ['any', '18-24', '25-34', '35-44', '45+'];
 const clean = (v, list, fallback) => (list.includes(v) ? v : fallback);
 
 // Block sharing phone numbers, emails, and common off-platform handles/links.
@@ -68,23 +68,16 @@ function compatible(a, b) {
   if (blockedPairs.get(a.id)?.has(b.id)) return false;
   const pa = profiles.get(a.id), pb = profiles.get(b.id);
   if (!pa || !pb) return false;
-  // Age bands must match if both set one (keeps 18+ bands from mixing widely).
-  if (pa.age !== pb.age) return false;
-  const wants = (p, other) => p.lookingFor === 'any' || p.lookingFor === other.gender || other.gender === 'prefer-not';
+  // Optional age band: only blocks a match when both picked a specific, different band.
+  if (pa.age !== 'any' && pb.age !== 'any' && pa.age !== pb.age) return false;
+  // Strict both ways: "Female only" matches only someone who selected Female
+  // (self-selected label, unverified), and likewise for "Male only".
+  const wants = (p, other) => p.connectWith === 'any' || p.connectWith === other.gender;
   return wants(pa, pb) && wants(pb, pa);
 }
-function sharedInterests(a, b) {
-  const pa = profiles.get(a.id), pb = profiles.get(b.id);
-  return [...pa.interests].filter(i => pb.interests.has(i));
-}
 function tryMatch(socket) {
-  // Prefer a partner sharing an interest; otherwise first compatible stranger.
-  let fallback = null;
-  for (const other of queue) {
-    if (other.id === socket.id || !compatible(socket, other)) continue;
-    if (sharedInterests(socket, other).length) { fallback = other; break; }
-    fallback = fallback || other;
-  }
+  // First compatible stranger in the queue (longest waiting wins).
+  const fallback = queue.find(other => other.id !== socket.id && compatible(socket, other)) || null;
   if (!fallback) {
     if (!queue.includes(socket)) queue.push(socket);
     socket.emit('waiting');
@@ -94,10 +87,9 @@ function tryMatch(socket) {
   queue.splice(queue.indexOf(fallback), 1);
   partners.set(socket.id, fallback.id);
   partners.set(fallback.id, socket.id);
-  const shared = sharedInterests(socket, fallback);
   const icebreaker = ICEBREAKERS[Math.floor(Math.random() * ICEBREAKERS.length)];
-  socket.emit('matched', { shared, icebreaker });
-  fallback.emit('matched', { shared, icebreaker });
+  socket.emit('matched', { icebreaker });
+  fallback.emit('matched', { icebreaker });
   broadcastCounts();
 }
 function leaveChat(socket, notifyPartner = true) {
@@ -130,11 +122,11 @@ io.on('connection', (socket) => {
     if (raw.adult !== true) return socket.emit('error-msg', 'You must confirm you are 18 or older.');
     leaveChat(socket);
     profiles.set(socket.id, {
-      gender: clean(raw.gender, GENDERS, 'prefer-not'),
-      lookingFor: clean(raw.lookingFor, LOOKING, 'any'),
-      age: clean(raw.age, AGES, '18-24'),
-      interests: new Set((Array.isArray(raw.interests) ? raw.interests : [])
-        .filter(i => typeof i === 'string').map(i => i.slice(0, 24).toLowerCase()).slice(0, 6)),
+      // Unrecognised gender stays 'unspecified': it can match "Anyone" only,
+      // never a Male-only / Female-only request.
+      gender: clean(raw.gender, GENDERS, 'unspecified'),
+      connectWith: clean(raw.connectWith, CONNECT_WITH, 'any'),
+      age: clean(raw.age, AGES, 'any'),
     });
     tryMatch(socket);
   });
