@@ -1,14 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const socket = io();
-const INTERESTS = ['music','movies','cricket','gaming','travel','food','books','tech','fitness','anime'];
-const picked = new Set();
-for (const name of INTERESTS) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = name;
-  b.onclick = () => { picked.has(name) ? picked.delete(name) : picked.add(name); b.classList.toggle('on'); };
-  $('interests').appendChild(b);
-}
 
 /* Keep the full-screen chat exactly as tall as the visible viewport, so the
    composer stays above the mobile keyboard instead of being covered by it. */
@@ -101,24 +93,26 @@ function startSearching() {
 
 $('join-form').addEventListener('submit', e => {
   e.preventDefault();
+  const gender = document.querySelector('input[name="gender"]:checked');
+  if (!gender) { $('form-error').textContent = 'Please tap Male or Female.'; return; }
   if (!$('adult').checked) { $('form-error').textContent = 'Please confirm you are 18 or older.'; return; }
   $('form-error').textContent = '';
   openChatScreen();
   startSearching();
   lastProfile = {
-    adult: true, gender: $('gender').value, lookingFor: $('lookingFor').value,
-    age: $('age').value, interests: [...picked],
+    adult: true, gender: gender.value,
+    connectWith: document.querySelector('input[name="connectWith"]:checked').value,
+    age: $('age').value,
   };
   needsRejoin = false;
   socket.emit('join', lastProfile);
 });
 
 socket.on('waiting', () => { needsRejoin = false; if (inChat && !matched) setState('searching'); });
-socket.on('matched', ({ shared, icebreaker }) => {
+socket.on('matched', ({ icebreaker }) => {
   if (!inChat) return;
   setState('matched');
   sys('You are now chatting with a random stranger. Say hi!');
-  if (shared && shared.length) sys('You both like: ' + shared.join(', '));
   if (icebreaker) sys('Icebreaker: ' + icebreaker);
   if (window.matchMedia('(hover: hover)').matches) $('input').focus();
 });

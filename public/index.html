@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://vibeknot.onrender.com/og-image.svg">
 <meta name="twitter:image:alt" content="VibeKnot — anonymous chat with strangers">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "VibeKnot", "alternateName": "VibeKnot Anonymous Chat", "url": "https://vibeknot.onrender.com/", "description": "Free online live chat to talk to strangers anonymously, one-on-one. No sign-up, profile or names. Adults 18+ only.", "inLanguage": "en", "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is VibeKnot really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. VibeKnot is free to use and needs no sign-up, profile or app download. You confirm you are 18 or older, choose a few preferences, and start chatting."}}, {"@type": "Question", "name": "Can I talk to strangers online without giving my name?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. VibeKnot does not ask for your name, photo or username. Messages are relayed live and are not stored."}}, {"@type": "Question", "name": "Is this a video chat or dating site?", "acceptedAnswer": {"@type": "Answer", "text": "No. VibeKnot is text-only, one-on-one conversation for adults. It is not a dating service and makes no promise of matches or relationships."}}, {"@type": "Question", "name": "Why am I waiting for a match?", "acceptedAnswer": {"@type": "Answer", "text": "A real second person has to be online at the same time. VibeKnot uses no fake users or bots, so matching is fastest when more people are online, especially in the evening."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "VibeKnot", "alternateName": "VibeKnot Anonymous Chat", "url": "https://vibeknot.onrender.com/", "description": "Free online live chat to talk to strangers anonymously, one-on-one. No sign-up, profile or names. Adults 18+ only.", "inLanguage": "en", "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is VibeKnot really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. VibeKnot is free to use and needs no sign-up, profile or app download. You confirm you are 18 or older, pick Anyone, Male only or Female only for free, and start chatting."}}, {"@type": "Question", "name": "Can I talk to strangers online without giving my name?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. VibeKnot does not ask for your name, photo or username. Messages are relayed live and are not stored."}}, {"@type": "Question", "name": "Is this a video chat or dating site?", "acceptedAnswer": {"@type": "Answer", "text": "No. VibeKnot is text-only, one-on-one conversation for adults. It is not a dating service and makes no promise of matches or relationships."}}, {"@type": "Question", "name": "Why am I waiting for a match?", "acceptedAnswer": {"@type": "Answer", "text": "A real second person has to be online at the same time. VibeKnot uses no fake users or bots, so matching is fastest when more people are online, especially in the evening."}}]}]}
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -37,29 +37,38 @@
   <p class="counts"><span class="dot"></span><span id="counts">connecting…</span></p>
 
   <form id="join-form">
-    <label>I am
-      <select id="gender"><option value="prefer-not">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="nonbinary">Non-binary</option></select>
+    <fieldset class="choice-group">
+      <legend>I am</legend>
+      <div class="choices choices-2">
+        <label class="choice"><input type="radio" name="gender" value="male"><span>♂ Male</span></label>
+        <label class="choice"><input type="radio" name="gender" value="female"><span>♀ Female</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="choice-group">
+      <legend>Connect with <span class="free-badge">100% FREE</span></legend>
+      <div class="choices choices-3">
+        <label class="choice"><input type="radio" name="connectWith" value="any" checked><span>Anyone</span></label>
+        <label class="choice"><input type="radio" name="connectWith" value="male"><span>♂ Male only <em class="free-badge">FREE</em></span></label>
+        <label class="choice"><input type="radio" name="connectWith" value="female"><span>♀ Female only <em class="free-badge">FREE</em></span></label>
+      </div>
+      <p class="choice-note">Your choice, no coins, no paywall. Gender is self-selected by each person and can't be verified — stay anonymous and never share personal details.</p>
+    </fieldset>
+    <label>Age group <span class="optional">(optional)</span>
+      <select id="age"><option value="any" selected>Any age (18+)</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45+</option></select>
     </label>
-    <label>Looking for
-      <select id="lookingFor"><option value="any">Anyone</option><option value="female">Female</option><option value="male">Male</option><option value="nonbinary">Non-binary</option></select>
-    </label>
-    <label>Age
-      <select id="age"><option>18-24</option><option>25-34</option><option>35-44</option><option>45+</option></select>
-    </label>
-    <fieldset><legend>Interests (optional)</legend><div id="interests"></div></fieldset>
     <label class="adult"><input type="checkbox" id="adult"> I confirm I am 18 or older and agree to be respectful. No personal details, no harassment.</label>
     <p id="form-error" class="error" role="alert"></p>
-    <button class="primary" type="submit">Start chatting</button>
+    <button class="primary" type="submit">Start chatting — it's free</button>
   </form>
   <section class="about" aria-labelledby="about-heading">
     <h2 id="about-heading">Free anonymous chat — no sign-up</h2>
-    <p>Looking for a free online live chat without creating another account? VibeKnot pairs you randomly for a private one-on-one text conversation — no account, username or photo needed. Choose your age group and interests, tap start, and chat with a stranger. Skip to meet someone new or report anyone who breaks the rules.</p>
+    <p>Looking for a free online live chat without creating another account? VibeKnot pairs you randomly for a private one-on-one text conversation — no account, username or photo needed. Pick Male or Female, choose Anyone, Male only or Female only — all free — tap start, and chat with a stranger. Skip to meet someone new or report anyone who breaks the rules.</p>
     <h2>Random chat in India and beyond</h2>
     <p>VibeKnot is made in India and open to adults anywhere. Because matching needs another real person online at the same time, evenings in India (around 9–11 pm IST) are usually the best time to find a partner quickly. There are no fake users or bots pretending to be people.</p>
     <h2>Private by design</h2>
     <p>Messages are relayed live and never stored. Phone numbers, emails and links are blocked for safety. VibeKnot is text-only conversation for adults aged 18 and over — not video chat and not a dating site.</p>
     <h2>Questions about chatting with strangers</h2>
-    <details><summary>Is VibeKnot really free?</summary><p>Yes. VibeKnot is free to use and needs no sign-up, profile or app download. You confirm you are 18 or older, choose a few preferences, and start chatting.</p></details>
+    <details><summary>Is VibeKnot really free?</summary><p>Yes. VibeKnot is free to use and needs no sign-up, profile or app download. You confirm you are 18 or older, pick Anyone, Male only or Female only for free, and start chatting.</p></details>
     <details><summary>Can I talk to strangers online without giving my name?</summary><p>Yes. VibeKnot does not ask for your name, photo or username. Messages are relayed live and are not stored.</p></details>
     <details><summary>Is this a video chat or dating site?</summary><p>No. VibeKnot is text-only, one-on-one conversation for adults. It is not a dating service and makes no promise of matches or relationships.</p></details>
     <details><summary>Why am I waiting for a match?</summary><p>A real second person has to be online at the same time. VibeKnot uses no fake users or bots, so matching is fastest when more people are online, especially in the evening.</p></details>
